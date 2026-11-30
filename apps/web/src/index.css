@@ -1,0 +1,28 @@
+@import '@fontsource/prompt/400.css';
+@import '@fontsource/prompt/600.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Prompt', ui-sans-serif, system-ui, sans-serif;
+
+  --color-graphite: #171d1f;
+  --color-petrol: #132e35;
+  --color-highlight: #81fe88;
+  --color-offwhite: #e1e1e1;
+  --color-medium-gray: #888888;
+  --color-danger: #ff9b9b;
+
+  /* Duas colunas a partir daqui; o frame do design tem 996px. */
+  --breakpoint-lg: 56rem;
+
+  --text-caption: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-subtitle: 1.375rem;
+  --text-title: 1.9375rem;
+}
+
+@layer base {
+  body {
+    @apply bg-graphite font-sans text-offwhite antialiased;
+  }
+}
