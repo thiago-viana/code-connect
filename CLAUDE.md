@@ -83,7 +83,7 @@ Todos os commits seguem [Conventional Commits](https://www.conventionalcommits.o
 
 - **Tipos:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - **Escopo:** `web` ou `api`; omita quando a mudança for da raiz ou de ambos.
-- **Descrição:** em português, no imperativo, com inicial minúscula e sem ponto final (`feat(web): adiciona componente Button`).
+- **Descrição:** mensagens de commit sempre em inglês (título, corpo e rodapés); a descrição vai no imperativo, com inicial minúscula e sem ponto final (`feat(web): add Button component`).
 - **Breaking change:** `!` antes dos dois-pontos e rodapé `BREAKING CHANGE:`.
 - Um commit por mudança lógica; mudanças independentes em `web` e `api` ficam em commits separados.
 
