@@ -18,4 +18,19 @@ describe('TextLink', () => {
 
     expect(screen.getByText('Chegou')).toBeInTheDocument()
   })
+
+  it('navega também com a aparência de botão', () => {
+    render(
+      <MemoryRouter>
+        <TextLink to="/publicar" variant="outline">
+          Publicar
+        </TextLink>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('link', { name: 'Publicar' })).toHaveAttribute(
+      'href',
+      '/publicar',
+    )
+  })
 })

@@ -1,0 +1,27 @@
+# Banco de desenvolvimento. As credenciais abaixo valem só para este container
+# local: produção usa outra `DATABASE_URL`.
+name: code-connect
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: code_connect
+      POSTGRES_PASSWORD: code_connect
+      POSTGRES_DB: code_connect
+    ports:
+      # Porta 5433, para não disputar a padrão; acessível só desta máquina.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Roda apenas quando o volume é criado.
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # Por TCP: durante a inicialização o servidor só atende pelo socket.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'code_connect', '-d', 'code_connect']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres-data:

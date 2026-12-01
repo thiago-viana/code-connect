@@ -11,4 +11,20 @@ describe('Button', () => {
 
     expect(onClick).toHaveBeenCalledOnce()
   })
+
+  it.each(['outline', 'neutral'] as const)(
+    'funciona na variante %s',
+    async (variant) => {
+      const onClick = vi.fn()
+      render(
+        <Button variant={variant} onClick={onClick}>
+          Descartar
+        </Button>,
+      )
+
+      await userEvent.click(screen.getByRole('button', { name: 'Descartar' }))
+
+      expect(onClick).toHaveBeenCalledOnce()
+    },
+  )
 })

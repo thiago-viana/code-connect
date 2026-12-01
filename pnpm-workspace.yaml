@@ -1,2 +1,6 @@
 packages:
   - 'apps/*'
+
+allowBuilds:
+  # Telemetria de instalação (vem do swagger-ui-dist); não é necessária.
+  '@scarf/scarf': false

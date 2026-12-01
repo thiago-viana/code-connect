@@ -1,28 +1,39 @@
 @import '@fontsource/prompt/400.css';
 @import '@fontsource/prompt/600.css';
+@import '@fontsource/roboto-mono/400.css';
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'Prompt', ui-sans-serif, system-ui, sans-serif;
 
-  --color-graphite: #171d1f;
+  --color-graphite: #00090e;
+  --color-dark-gray: #171d1f;
   --color-petrol: #132e35;
   --color-highlight: #81fe88;
   --color-offwhite: #e1e1e1;
   --color-medium-gray: #888888;
+  --color-light-gray: #bcbcbc;
   --color-danger: #ff9b9b;
 
-  /* Duas colunas a partir daqui; o frame do design tem 996px. */
-  --breakpoint-lg: 56rem;
-
-  --text-caption: 0.8125rem;
-  --text-body: 0.9375rem;
-  --text-subtitle: 1.375rem;
-  --text-title: 1.9375rem;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+  --shadow-editor: 0 1rem 1.5rem 0 rgb(0 0 0 / 0.24);
 }
 
 @layer base {
   body {
     @apply bg-graphite font-sans text-offwhite antialiased;
+  }
+}
+
+/* Janelas com altura para fixar a navegação na base sem cobrir o conteúdo. */
+@custom-variant tall (@media (min-height: 40rem));
+
+@layer base {
+  /* Ao receber foco, o elemento não fica escondido atrás da navegação fixa.
+     Acompanha o `tall` e o breakpoint `lg`. */
+  @media (width < 64rem) and (min-height: 40rem) {
+    html {
+      scroll-padding-bottom: 13rem;
+    }
   }
 }

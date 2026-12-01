@@ -20,4 +20,12 @@ describe('FormField', () => {
     expect(input).toBeInvalid()
     expect(input).toHaveAccessibleDescription('Campo obrigatório')
   })
+
+  it('vira uma área de texto com `multiline`, com o mesmo rótulo e erro', () => {
+    render(<FormField multiline label="Descrição" error="Informe a descrição." />)
+    const field = screen.getByRole('textbox', { name: 'Descrição' })
+
+    expect(field.tagName).toBe('TEXTAREA')
+    expect(field).toHaveAccessibleDescription('Informe a descrição.')
+  })
 })

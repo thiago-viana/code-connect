@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 
 const variants = {
   field: 'text-lg',
-  inline: 'cursor-pointer text-body text-medium-gray',
+  inline: 'cursor-pointer text-base text-medium-gray',
 }
 
 type LabelProps = Omit<ComponentProps<'label'>, 'className'> & {

@@ -15,10 +15,17 @@
     "lint": "pnpm -r lint",
     "lint:web": "pnpm --filter web lint",
     "lint:api": "pnpm --filter api lint",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:revert": "pnpm --filter api db:revert",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:seed": "pnpm --filter api db:seed",
     "preview:web": "pnpm --filter web preview",
     "start:api": "pnpm --filter api start:prod",
     "test": "pnpm -r test",
     "test:web": "pnpm --filter web test",
+    "test:a11y": "pnpm --filter web test:a11y",
     "test:api": "pnpm --filter api test",
     "test:e2e:api": "pnpm --filter api test:e2e"
   }
